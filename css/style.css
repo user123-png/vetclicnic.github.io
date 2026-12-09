@@ -413,11 +413,8 @@ html[data-theme="dark"] .section--accent .promo { background: #2a1d15; }
 @media (max-width: 700px) { .header__actions .btn { display: none; } }
 .hero { overflow-x: clip; }
 
-/* Галочка «авто» рядом с кнопкой темы */
-.theme-auto { display: inline-flex; align-items: center; gap: 5px; font-size: .8rem; font-weight: 700; color: var(--text); cursor: pointer; user-select: none; }
-.theme-auto input { width: 18px; height: 18px; margin: 0; accent-color: var(--green); cursor: pointer; }
 
-/* Место под «авто»: чуть плотнее шапка */
+/* Шапка: чуть плотнее, чтобы всё помещалось */
 @media (min-width: 1241px) {
   .header__row { gap: 8px; }
   .nav { gap: 10px; }
@@ -433,11 +430,8 @@ html[data-theme="dark"] .section--accent .promo { background: #2a1d15; }
 @media (max-width: 400px) {
   .logo { font-size: .88rem; gap: 6px; }
   .logo img { width: 34px; height: 34px; }
-  .theme-auto { font-size: .72rem; gap: 3px; }
-  .theme-auto input { width: 16px; height: 16px; }
   .header__actions { gap: 6px; }
 }
-@media (max-width: 340px) { .theme-auto span { display: none; } }
 
 /* Отзывы в две колонки; материалы под карточкой питомца */
 .reviews-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
@@ -470,3 +464,22 @@ html[data-theme="dark"] .map iframe { filter: invert(.92) hue-rotate(180deg) sep
 .contacts .messengers--dark { margin: 4px 0 24px; }
 .contacts .route { margin: auto 0 0; padding-top: 24px; }
 .contacts > div:first-child > h2 { margin-bottom: 22px; }
+
+/* Логотип оживает: время от времени моргает, при наведении подмигивает и чуть качается */
+.logo__img { position: relative; width: 40px; height: 40px; flex: none; display: block; }
+.logo__img img { position: absolute; inset: 0; width: 40px; height: 40px; transition: transform .25s; }
+.logo__wink { opacity: 0; animation: blink 7s infinite; }
+@keyframes blink { 0%, 92%, 100% { opacity: 0; } 94%, 97% { opacity: 1; } }
+.logo:hover .logo__img img, .logo:focus-visible .logo__img img { transform: rotate(-7deg); }
+.logo:hover .logo__wink, .logo:focus-visible .logo__wink { opacity: 1; animation: none; }
+@media (prefers-reduced-motion: reduce) { .logo__wink { animation: none; } .logo__img img { transition: none; } .logo:hover .logo__img img { transform: none; } }
+
+/* Нижняя полоска «Позвонить / Записаться» на телефоне */
+.callbar { display: none; }
+@media (max-width: 700px) {
+  .callbar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 55; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: var(--surface); border-top: var(--edge); }
+  .callbar .btn { text-align: center; padding: 12px 10px; }
+  body { padding-bottom: 76px; }
+  .cookie { bottom: 88px; }
+}
+html[data-theme="dark"] .burger span { background: var(--text); } /* полоски бургера в тёмной теме должны быть светлыми */

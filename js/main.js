@@ -66,6 +66,13 @@ document.querySelectorAll('[data-close]').forEach(btn => {
   btn.addEventListener('click', () => btn.closest('dialog').close());
 });
 
+// Закрытие окна по клику на серую область (фон) вокруг него
+document.querySelectorAll('dialog').forEach(dialog => {
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+});
+
 // Нельзя записаться на вчерашнюю дату: минимальная дата — сегодня
 document.querySelector('#bk-date').min = new Date().toISOString().slice(0, 10);
 
@@ -224,7 +231,6 @@ petForm.addEventListener('submit', event => {
 // ---------- 10. Светлая и тёмная тема ----------
 const root = document.documentElement;
 const themeButton = document.querySelector('#theme-toggle');
-const autoBox = document.querySelector('#theme-auto');
 function setTheme(name, remember) {
   root.dataset.theme = name;
   themeButton.setAttribute('aria-pressed', String(name === 'dark'));
@@ -232,27 +238,15 @@ function setTheme(name, remember) {
     try { localStorage.setItem('theme', name); } catch (e) { /* хранилище недоступно — тема просто не запомнится */ }
   }
 }
-// Тема: сначала выбор посетителя, если его нет, то настройка системы (авто-режим)
+// Тема: сначала выбор посетителя, если его нет, то настройка устройства (только при первом заходе)
 let savedTheme = null;
 try { savedTheme = localStorage.getItem('theme'); } catch (e) {}
 const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
 setTheme(savedTheme || (systemDark.matches ? 'dark' : 'light'), false);
-autoBox.checked = !savedTheme; // галочка «авто» стоит, пока посетитель сам не выбрал тему
-// Пока посетитель сам не нажимал кнопку, тема следует за системой (например, вечером переключается на тёмную)
-systemDark.addEventListener('change', (e) => {
-  let chosen = null;
-  try { chosen = localStorage.getItem('theme'); } catch (err) {}
-  if (!chosen) {
-    root.classList.add('theme-fade');
-    setTheme(e.matches ? 'dark' : 'light', false);
-    setTimeout(() => root.classList.remove('theme-fade'), 600);
-  }
-});
 
 themeButton.addEventListener('click', () => {
   root.classList.add('theme-fade'); // на 0,6 с включается плавный переход цветов
   setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true);
-  autoBox.checked = false; // ручной выбор отключает авто-режим
   setTimeout(() => root.classList.remove('theme-fade'), 600);
 });
 
@@ -270,14 +264,3 @@ document.querySelectorAll('.doctor[data-photo]').forEach(function (card) {
   probe.src = card.dataset.photo;
 });
 
-// Галочка «авто»: включена, значит тема берётся из настроек устройства
-autoBox.addEventListener('change', () => {
-  root.classList.add('theme-fade');
-  if (autoBox.checked) {
-    try { localStorage.removeItem('theme'); } catch (e) {}
-    setTheme(systemDark.matches ? 'dark' : 'light', false);
-  } else {
-    setTheme(root.dataset.theme, true); // фиксируем текущую тему как выбор посетителя
-  }
-  setTimeout(() => root.classList.remove('theme-fade'), 600);
-});

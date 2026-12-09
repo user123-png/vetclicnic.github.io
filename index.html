@@ -6,6 +6,41 @@
   <title>Тёплый Хвостик — ветеринарная клиника</title>
   <meta name="description" content="Ветеринарная клиника «Тёплый Хвостик». Услуги для собак и кошек, цены, врачи, онлайн-запись.">
   <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Тёплый Хвостик">
+  <meta property="og:title" content="Тёплый Хвостик — ветеринарная клиника">
+  <meta property="og:description" content="Услуги для собак и кошек, цены, врачи, онлайн-запись. Учебный проект: клиника вымышленная.">
+  <meta property="og:url" content="https://user123-png.github.io/vetclicnic.github.io/">
+  <meta property="og:image" content="https://user123-png.github.io/vetclicnic.github.io/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffe8d8">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VeterinaryCare",
+    "name": "Тёплый Хвостик",
+    "description": "Ветеринарная клиника для собак и кошек (учебный проект, клиника вымышленная).",
+    "url": "https://user123-png.github.io/vetclicnic.github.io/",
+    "image": "https://user123-png.github.io/vetclicnic.github.io/img/og.png",
+    "telephone": "+79001234567",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "ул. Лесная, д. 1",
+      "addressLocality": "Ростов-на-Дону",
+      "addressRegion": "Ростовская область",
+      "addressCountry": "RU"
+    },
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      "opens": "00:00",
+      "closes": "23:59"
+    }
+  }
+  </script>
   <script>
     /* Тема выставляется до отрисовки, чтобы страница не мигала: выбор посетителя или настройка системы */
     try {
@@ -22,7 +57,7 @@
   <header class="header">
     <div class="container header__row">
       <a class="logo" href="#top" aria-label="Тёплый Хвостик — на главную">
-        <img src="img/logo.svg" width="40" height="40" alt="">
+        <span class="logo__img" aria-hidden="true"><img src="img/logo.svg" width="40" height="40" alt=""><img class="logo__wink" src="img/logo-wink.svg" width="40" height="40" alt=""></span>
         <span>Тёплый Хвостик<small>ветеринарная клиника</small></span>
       </a>
 
@@ -34,12 +69,12 @@
         <a href="#doctors">Врачи</a>
         <a href="#about">О клинике</a>
         <a href="#reviews">Отзывы</a>
-        <a href="#articles">Статьи</a>
+        <a href="#articles">Материалы</a>
         <a href="#contacts">Контакты</a>
       </nav>
 
       <div class="header__actions">
-        <a class="phone" href="tel:+79604564579">8 (960) 456-45-79<small>круглосуточно</small></a>
+        <a class="phone" href="tel:+79001234567">8 (900) 123-45-67<small>круглосуточно</small></a>
         <button class="btn btn--accent" type="button" data-open-booking>Записаться</button>
         <a class="pet-link" href="#pet" aria-label="Мой питомец" title="Мой питомец">
           <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="6.5" cy="10" rx="2.2" ry="2.8"/><ellipse cx="10.5" cy="5.8" rx="2.2" ry="2.8"/><ellipse cx="15.5" cy="5.8" rx="2.2" ry="2.8"/><ellipse cx="19" cy="10" rx="2.2" ry="2.8"/><path d="M12.8 11c-3 0-6 3.6-6 6.3 0 2 1.7 2.8 3.4 2.4 1-.3 1.8-.5 2.6-.5s1.6.2 2.6.5c1.7.4 3.4-.4 3.4-2.4 0-2.7-3-6.3-6-6.3z"/></svg>
@@ -48,7 +83,6 @@
           <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14.5A9 9 0 0 1 9.5 3a9 9 0 1 0 11.5 11.5z"/></svg>
           <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         </button>
-        <label class="theme-auto" title="Тема следует за настройкой устройства"><span>авто</span><input type="checkbox" id="theme-auto" aria-label="Авто: тема по настройкам устройства" checked></label>
         <button class="burger" id="burger" type="button" aria-label="Меню">
           <span></span><span></span><span></span>
         </button>
@@ -69,8 +103,8 @@
             <a class="btn btn--ghost btn--lg" href="#prices">Смотреть цены</a>
           </div>
           <ul class="messengers" aria-label="Связаться в мессенджере">
-            <li><a href="https://t.me/sera1im" data-contact="Telegram" data-value="@sera1im" data-button="Открыть в Telegram">Telegram</a></li>
-            <li><a href="https://vk.ru/bruhyouarestupid" data-contact="ВКонтакте" data-button="Перейти в ВКонтакте">VK</a></li>
+            <li><a href="https://t.me/teply_hvostik" data-contact="Telegram" data-value="@teply_hvostik" data-button="Открыть в Telegram">Telegram</a></li>
+            <li><a href="https://vk.com/teply_hvostik" data-contact="ВКонтакте" data-button="Перейти в ВКонтакте">VK</a></li>
           </ul>
         </div>
         <div class="hero__art">
@@ -302,14 +336,14 @@
         <div>
           <h2>Контакты</h2>
           <address>
-            <p><strong>Адрес:</strong> г. Ростов на дону, ул. Лесная, д. 1</p>
-            <p><strong>Телефон:</strong> <a href="tel:+79604564579">8 (960) 456-45-79</a></p>
-            <p><strong>Почта:</strong> <a href="mailto:serafimover4@gmail.com">serafimover4@gmail.com</a></p>
+            <p><strong>Адрес:</strong> г. Ростов-на-Дону, ул. Лесная, д. 1</p>
+            <p><strong>Телефон:</strong> <a href="tel:+79001234567">8 (900) 123-45-67</a></p>
+            <p><strong>Почта:</strong> <a href="mailto:info@teply-hvostik.example">info@teply-hvostik.example</a></p>
             <p><strong>Режим работы:</strong> круглосуточно, без выходных</p>
           </address>
           <ul class="messengers messengers--dark">
-            <li><a href="https://t.me/sera1im" data-contact="Telegram" data-value="@sera1im" data-button="Открыть в Telegram">Telegram</a></li>
-            <li><a href="https://vk.ru/bruhyouarestupid" data-contact="ВКонтакте" data-button="Перейти в ВКонтакте">VK</a></li>
+            <li><a href="https://t.me/teply_hvostik" data-contact="Telegram" data-value="@teply_hvostik" data-button="Открыть в Telegram">Telegram</a></li>
+            <li><a href="https://vk.com/teply_hvostik" data-contact="ВКонтакте" data-button="Перейти в ВКонтакте">VK</a></li>
           </ul>
           <div class="route">
             <p class="route__title">Как добраться</p>
@@ -339,6 +373,12 @@
     </section>
   </main>
 
+  <!-- Нижняя полоска на телефоне -->
+  <div class="callbar">
+    <a class="btn btn--ghost" href="tel:+79001234567">Позвонить</a>
+    <button class="btn btn--accent" type="button" data-open-booking>Записаться</button>
+  </div>
+
   <footer class="footer">
     <div class="container footer__row">
       <div>
@@ -350,6 +390,7 @@
         <a href="#prices">Цены</a>
         <a href="#doctors">Врачи</a>
         <a href="#pet">Мой питомец</a>
+        <a href="#articles">Материалы</a>
         <a href="#contacts">Контакты</a>
         <a href="#privacy" data-open-privacy>Конфиденциальность</a>
       </nav>
