@@ -1,16 +1,16 @@
-/* "Tyoplyy Hvostik" veterinary clinic. Handwritten styles, no libraries.
-   Warm peach and terracotta palette. Variable names describe role, not colour. */
+/* «Тёплый Хвостик». Стили написаны с нуля, без библиотек.
+   Палитра персиково-терракотовая. Имена переменных — по смыслу, не по цвету. */
 
-/* ---------- 1. Palette and base values ---------- */
+/* ---------- 1. Палитра и базовые величины ---------- */
 :root {
-  --accent:       #a8431f;   /* terracotta, primary accent */
+  --accent:       #a8431f;   /* терракота — основной акцент */
   --accent-deep:  #7d2f12;
   --accent-tint:  #ffd8c0;
-  --peach:        #ffab85;   /* buttons and badges */
+  --peach:        #ffab85;   /* персик — кнопки и плашки */
   --peach-deep:   #f58f62;
-  --scarlet:      #e1142a;   /* stethoscope red */
+  --scarlet:      #e1142a;   /* алый фонендоскопа */
 
-  --ink:          #2a1814;   /* dark brown instead of black */
+  --ink:          #2a1814;   /* тёмно-коричневый вместо чёрного */
   --text:         #2a1814;
   --muted:        #70564e;
   --bg:           #ffe8d8;
@@ -18,10 +18,10 @@
   --line:         #e8c4ac;
   --edge-c:       #2a1814;
 
-  --ok-bg:   #c9f0cf;  --ok-fg:   #10301a;
-  --warn-bg: #ffab85;  --warn-fg: #2a1814;
-  --bad-bg:  #e1142a;  --bad-fg:  #ffffff;
-  --info-bg: #cfe4f7;  --info-fg: #10283a;
+  --ok-bg:   #c9f0cf;  --ok-fg:   #10301a;   /* всё хорошо */
+  --warn-bg: #ffab85;  --warn-fg: #2a1814;   /* скоро срок */
+  --bad-bg:  #e1142a;  --bad-fg:  #ffffff;   /* срок прошёл */
+  --info-bg: #cfe4f7;  --info-fg: #10283a;   /* справка */
 
   --radius:  10px;
   --edge:    2px solid var(--edge-c);
@@ -53,14 +53,14 @@ html[data-theme="dark"] {
   --info-bg: #1b2c3a;  --info-fg: #bcd8ef;
 }
 
-/* ---------- 2. Base ---------- */
+/* ---------- 2. База ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 body {
   margin: 0; font-family: var(--font); font-size: 1.0625rem; line-height: 1.6;
   color: var(--text); background: var(--bg); position: relative;
 }
-/* Warm grain over the background. Data is inline, no network request. */
+/* Тёплое зерно поверх фона — рисунок, а не плоская заливка. Данные внутри файла. */
 body::before {
   content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .5;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
@@ -76,7 +76,7 @@ p { margin: 0 0 1em; }
 address { font-style: normal; }
 summary { cursor: pointer; font-weight: 600; }
 
-/* Scrollbar matches the site style */
+/* Полоса прокрутки в стиле сайта */
 * { scrollbar-width: thin; scrollbar-color: var(--peach-deep) var(--accent-tint); }
 ::-webkit-scrollbar { width: 12px; height: 12px; }
 ::-webkit-scrollbar-track { background: var(--accent-tint); }
@@ -89,7 +89,7 @@ summary { cursor: pointer; font-weight: 600; }
 .skip:focus { left: 8px; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
-/* ---------- 3. Buttons and links ---------- */
+/* ---------- 3. Кнопки и ссылки ---------- */
 .btn {
   display: inline-block; padding: 10px 22px; font: inherit; font-weight: 600;
   border: var(--edge); border-radius: 8px; box-shadow: var(--hard); cursor: pointer;
@@ -104,7 +104,7 @@ summary { cursor: pointer; font-weight: 600; }
 .btn--ghost:hover { background: var(--peach); color: var(--ink); }
 .btn--lg { padding: 14px 28px; font-size: 1.05rem; }
 
-/* Underline via border, not text-decoration: no gaps under letter descenders */
+/* Подчёркивание через рамку, а не text-decoration: линия не рвётся под выносными буквами */
 .link {
   display: inline-block; padding: 0 0 2px; border: 0;
   border-bottom: 2px solid var(--accent);
@@ -114,7 +114,7 @@ summary { cursor: pointer; font-weight: 600; }
 }
 .link:hover { color: var(--accent); border-bottom-color: var(--peach-deep); }
 
-/* ---------- 4. Header ---------- */
+/* ---------- 4. Шапка ---------- */
 .header {
   position: sticky; top: 0; z-index: 50;
   background: var(--surface); border-bottom: var(--edge);
@@ -168,7 +168,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 .burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
 .burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-/* ---------- 5. Hero ---------- */
+/* ---------- 5. Первый экран ---------- */
 .hero {
   padding: 48px 0 32px; overflow-x: clip; border-bottom: var(--edge);
   background:
@@ -210,20 +210,20 @@ html[data-theme="dark"] .hero__art img { filter: brightness(.9); }
 .messengers a:hover { background: var(--peach); color: var(--ink); transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--edge-c); }
 .messengers--dark { margin: 4px 0 24px; }
 
-/* Marquee */
+/* Бегущая строка */
 .ticker { padding: 12px 0; overflow: hidden; white-space: nowrap; background: var(--peach); color: var(--ink); border-bottom: var(--edge); }
 .ticker__track { display: inline-flex; animation: ticker 100s linear infinite; }
 .ticker__track span { flex: none; padding-right: .6em; font-size: .95rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
 @keyframes ticker { to { transform: translateX(-50%); } }
 
-/* ---------- 6. Trust numbers ---------- */
+/* ---------- 6. Показатели ---------- */
 .trust { padding: 32px 0 40px; }
 .trust__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .trust__grid div { padding: 18px; text-align: center; background: var(--surface); border: var(--edge); border-radius: var(--radius); box-shadow: var(--hard); }
 .trust__grid strong { display: block; font-size: 2rem; font-weight: 800; color: var(--text); }
 .trust__grid span { font-size: .9rem; color: var(--muted); }
 
-/* ---------- 7. Sections ---------- */
+/* ---------- 7. Секции ---------- */
 .section { padding: 64px 0; border-bottom: var(--edge); }
 .section--tint { background: var(--accent-tint); }
 .section__lead { max-width: 40em; margin-bottom: 28px; color: var(--muted); }
@@ -233,6 +233,7 @@ html[data-theme="dark"] .hero__art img { filter: brightness(.9); }
 .section--dark { background: var(--ink); color: #fff; }
 .section--dark h2 { color: var(--peach); }
 .section--dark .section__lead { color: #d4bfae; }
+/* Тёмная тема: акцентная секция приглушена, чтобы не слепила */
 html[data-theme="dark"] .section--accent { background: #3a2619; }
 html[data-theme="dark"] .section--accent h2,
 html[data-theme="dark"] .section--accent .section__lead,
@@ -240,7 +241,7 @@ html[data-theme="dark"] .section--accent .note { color: var(--text); }
 html[data-theme="dark"] .section--accent .promo { background: #2a1d15; }
 html[data-theme="dark"] .section--dark { border-color: var(--edge-c); }
 
-/* ---------- 8. Tabs and cards ---------- */
+/* ---------- 8. Вкладки и карточки ---------- */
 .tabs { display: inline-flex; margin-bottom: 24px; padding: 4px; background: var(--surface); border: var(--edge); border-radius: 10px; box-shadow: var(--hard); }
 .tab { padding: 10px 24px; border: 0; border-radius: 6px; background: transparent; font: inherit; font-weight: 600; color: var(--muted); cursor: pointer; transition: background .12s, color .12s; }
 .tab:hover { color: var(--text); }
@@ -256,24 +257,25 @@ html[data-theme="dark"] .section--dark { border-color: var(--edge-c); }
 }
 .card:hover, .promo:hover, .doctor:hover { transform: translate(-3px, -3px); box-shadow: var(--hard-lg); }
 .card p, .promo p, .doctor p { flex: 1; color: var(--muted); }
+/* У карточки display:flex, он перебивает браузерное скрытие по атрибуту hidden */
 .card[hidden] { display: none; }
 .badge { margin-bottom: 8px; padding: 4px 12px; background: var(--peach); color: var(--ink); border: var(--edge); border-radius: 6px; font-size: .85rem; font-weight: 700; transform: rotate(-2deg); }
 .avatar { display: grid; place-items: center; width: 64px; height: 64px; margin-bottom: 10px; background: var(--ink); color: var(--peach); border-radius: 12px; font-size: 1.2rem; font-weight: 700; }
 
-/* Appointment steps */
+/* Шаги приёма */
 .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; margin: 24px 0 0; padding: 0; list-style: none; }
 .steps li { padding: 22px; background: var(--surface); border: var(--edge); border-radius: var(--radius); box-shadow: var(--hard); transition: transform .15s, box-shadow .15s; }
 .steps li:hover { transform: translate(-3px, -3px); box-shadow: var(--hard-lg); }
 .steps span { display: inline-grid; place-items: center; width: 36px; height: 36px; margin-bottom: 8px; background: var(--peach); color: var(--ink); border: var(--edge); border-radius: 8px; font-weight: 700; }
 .steps p { margin: 0; color: var(--muted); }
 
-/* ---------- 9. Price list ---------- */
+/* ---------- 9. Прайс ---------- */
 .price-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 18px; }
 .price-tools input[type="search"] { flex: 1 1 240px; padding: 12px 16px; font: inherit; background: var(--surface); color: var(--text); border: var(--edge); border-radius: 8px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { padding: 8px 16px; font: inherit; font-weight: 600; background: var(--surface); color: var(--text); border: var(--edge); border-radius: 8px; cursor: pointer; transition: background .12s, transform .12s; }
 .chip:hover { background: var(--peach); color: var(--ink); transform: translateY(-1px); }
-/* Active chip keeps readable text on hover and on touch */
+/* У выбранного фильтра текст не должен пропадать при наведении или касании */
 .chip.is-active, .chip.is-active:hover { background: var(--ink); color: var(--peach); border-color: var(--edge-c); transform: none; }
 .table-wrap { overflow-x: auto; background: var(--surface); border: var(--edge); border-radius: var(--radius); box-shadow: var(--hard); }
 .price { width: 100%; border-collapse: collapse; }
@@ -285,7 +287,7 @@ html[data-theme="dark"] .section--dark { border-color: var(--edge-c); }
 .num { text-align: right !important; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .empty { padding: 20px; color: var(--muted); }
 
-/* ---------- 10. Doctors and about ---------- */
+/* ---------- 10. Врачи и «О клинике» ---------- */
 .section--dark .doctor { color: var(--text); box-shadow: 4px 4px 0 var(--peach); }
 .section--dark .doctor:hover { box-shadow: 8px 8px 0 var(--peach); }
 .section--dark .avatar { background: var(--peach); color: var(--ink); }
@@ -306,13 +308,13 @@ html[data-theme="dark"] .section--dark { border-color: var(--edge-c); }
 html[data-theme="dark"] .checks li::before { color: var(--ink); }
 .checks strong { color: var(--text); }
 
-/* ---------- 11. Reviews ---------- */
+/* ---------- 11. Отзывы ---------- */
 .reviews-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
 .reviews { display: grid; gap: 14px; }
 .review { position: relative; padding: 18px 22px; background: var(--surface); border: var(--edge); border-radius: var(--radius); box-shadow: var(--hard); }
-.review strong { display: block; margin-bottom: 4px; padding-right: 64px; }
+.review strong { display: block; margin-bottom: 4px; padding-right: 64px; } /* длинное имя не наезжает на кнопку */
 .review p { margin: 0; color: var(--muted); }
-/* Delete button sits in the top right corner of the card */
+/* Кнопка удаления отзыва: в правом верхнем углу карточки, краснеет при наведении */
 .review__delete {
   position: absolute; top: 12px; right: 14px;
   padding: 0; border: 0; background: none;
@@ -323,7 +325,7 @@ html[data-theme="dark"] .checks li::before { color: var(--ink); }
 }
 .review__delete:hover { color: var(--scarlet); }
 
-/* ---------- 12. Forms ---------- */
+/* ---------- 12. Формы ---------- */
 .form { position: relative; display: grid; gap: 14px; padding: 24px; background: var(--surface); border: var(--edge); border-radius: var(--radius); box-shadow: var(--hard); }
 .form--inline { max-width: 640px; }
 .reviews-grid .form--inline { max-width: none; }
@@ -342,7 +344,7 @@ input:focus, select:focus, textarea:focus { outline: none; box-shadow: var(--har
 .agree input { width: 18px; height: 18px; margin-top: 4px; accent-color: var(--accent); }
 .success { margin: 0; padding: 12px 16px; background: var(--ok-bg); color: var(--ok-fg); border-radius: 8px; }
 
-/* ---------- 13. My pet and materials ---------- */
+/* ---------- 13. Мой питомец и материалы ---------- */
 .pet { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
 .pet .form { max-width: 480px; }
 .pet__side { display: grid; gap: 28px; align-content: start; }
@@ -372,12 +374,12 @@ input:focus, select:focus, textarea:focus { outline: none; box-shadow: var(--har
 .materials__list { display: grid; gap: 12px; }
 .materials .note { margin-top: 12px; }
 .article, .faq { padding: 16px 20px; background: var(--surface); border: var(--edge); border-radius: var(--radius); box-shadow: var(--hard); }
-.article { align-self: start; }   /* an open card must not stretch its neighbours */
+.article { align-self: start; }   /* раскрытая карточка не растягивает соседние */
 .faq { margin-bottom: 12px; }
 details[open] > summary { margin-bottom: 8px; color: var(--accent); }
 details p { margin: 0; color: var(--muted); }
 
-/* ---------- 14. Contacts and map ---------- */
+/* ---------- 14. Контакты и карта ---------- */
 .contacts { display: grid; grid-template-columns: 1.1fr .9fr; gap: 32px; align-items: stretch; }
 .contacts > div:first-child { display: flex; flex-direction: column; }
 .contacts > div:first-child > h2 { margin-bottom: 22px; }
@@ -388,7 +390,7 @@ details p { margin: 0; color: var(--muted); }
 .map iframe { display: block; width: 100%; height: 340px; border: 0; filter: sepia(.18) saturate(.85); transition: filter .5s ease; }
 html[data-theme="dark"] .map iframe { filter: invert(.92) hue-rotate(180deg) sepia(.25) saturate(.7) brightness(.88) contrast(.92); }
 
-/* ---------- 15. Footer and mobile call bar ---------- */
+/* ---------- 15. Подвал и нижняя полоска ---------- */
 .footer { padding: 32px 0; background: var(--ink); color: #f6e9dd; border-top: var(--edge); }
 .footer__row { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; }
 .footer p { margin: 4px 0 0; font-size: .9rem; color: #d4bfae; }
@@ -399,7 +401,7 @@ html[data-theme="dark"] .footer { border-color: var(--edge-c); }
 
 .callbar { display: none; }
 
-/* ---------- 16. Dialogs ---------- */
+/* ---------- 16. Всплывающие окна ---------- */
 .modal {
   width: min(520px, 100% - 24px); max-height: 92vh; overflow: auto; padding: 0;
   background: var(--surface); color: var(--text);
@@ -423,12 +425,13 @@ html[data-theme="dark"] .footer { border-color: var(--edge-c); }
 .cookie[hidden] { display: none; }
 .cookie p { margin: 0; font-size: .9rem; }
 
-/* ---------- 17. Reveal on scroll ---------- */
+/* ---------- 17. Появление при прокрутке ---------- */
+/* Класс js добавляет скрипт: без него содержимое остаётся видимым */
 .js .reveal { opacity: 0; translate: 0 24px; transition: opacity .5s ease-out, translate .5s ease-out, transform .15s, box-shadow .15s; }
 .js .reveal.is-in { opacity: 1; translate: 0 0; }
 html.theme-fade, html.theme-fade * { transition: background-color .5s ease, color .5s ease, border-color .5s ease, box-shadow .5s ease !important; }
 
-/* ---------- 18. Responsive ---------- */
+/* ---------- 18. Адаптивность ---------- */
 @media (min-width: 1600px) {
   html { font-size: 112.5%; }
   .container { width: min(1360px, 100% - 64px); }
@@ -437,8 +440,8 @@ html.theme-fade, html.theme-fade * { transition: background-color .5s ease, colo
   html { font-size: 137.5%; }
   .container { width: min(1640px, 100% - 96px); }
 }
-/* Phone number stays visible wherever there is room, including 1280x1024 and 1024x768.
-   Below 480px it is still available in Contacts and in the bottom call bar. */
+/* Телефон виден там, где хватает места: квадратные мониторы 1280×1024 и 1024×768 попадают
+   в диапазон. Ниже 480 px номер остаётся в «Контактах» и в нижней полоске «Позвонить». */
 @media (min-width: 1241px) {
   .header__row { gap: 8px; }
   .nav { gap: 10px; min-width: 0; }
@@ -448,7 +451,7 @@ html.theme-fade, html.theme-fade * { transition: background-color .5s ease, colo
   .phone { font-size: .95rem; }
 }
 @media (max-width: 1240px) {
-  .phone small { display: none; }
+  .phone small { display: none; }   /* «круглосуточно» убираем, сам номер остаётся */
   .phone { font-size: .95rem; }
   .burger { display: flex; }
   .pet-link { display: none; }
@@ -480,6 +483,7 @@ html.theme-fade, html.theme-fade * { transition: background-color .5s ease, colo
 @media (max-width: 700px) {
   .phone { font-size: .9rem; }
   .header__actions .btn { display: none; }
+  /* Нижняя полоска «Позвонить / Записаться» на телефоне */
   .callbar {
     display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 55;
@@ -506,7 +510,7 @@ html.theme-fade, html.theme-fade * { transition: background-color .5s ease, colo
   .logo__img, .logo__img img { width: 34px; height: 34px; }
   .header__actions { gap: 6px; }
 }
-/* Hover must not stick on touch screens */
+/* На тач-экранах наведение не «залипает» */
 @media (hover: none) {
   .chip:not(.is-active):hover { background: var(--surface); color: var(--text); transform: none; }
   .btn:hover, .card:hover, .promo:hover, .doctor:hover, .steps li:hover { transform: none; }
