@@ -190,15 +190,15 @@ html[data-theme="dark"] .hero {
 .hero__art img { width: 100%; max-width: 420px; height: auto; margin-inline: auto; transition: transform .3s; }
 .hero__art img:hover { transform: rotate(-3deg) scale(1.04); }
 html[data-theme="dark"] .hero__art img { filter: brightness(.9); }
-/* Наклейка стоит слева снизу: справа на иллюстрации кот, его перекрывать нельзя */
+/* Наклейка висит на левом нижнем углу иллюстрации, на фоне:
+   внутри картинки свободного угла нет, а так она не задевает животных */
 .sticker {
-  position: absolute; left: 0; bottom: 4%; display: grid; place-items: center;
-  width: 7rem; height: 7rem; padding: .5rem; text-align: center;
+  position: absolute; left: -20px; bottom: -20px; display: grid; place-items: center;
+  width: 6rem; height: 6rem; padding: .4rem; text-align: center;
   background: var(--peach); color: var(--ink); border: var(--edge); border-radius: 50%;
-  box-shadow: var(--hard); font-size: .68rem; font-weight: 800; line-height: 1.25;
+  box-shadow: var(--hard); font-size: .62rem; font-weight: 800; line-height: 1.2;
   letter-spacing: .02em; text-transform: uppercase; transform: rotate(-12deg);
   animation: wobble 4s ease-in-out infinite;
-}
 }
 @keyframes wobble { 50% { transform: rotate(-4deg) scale(1.05); } }
 
@@ -475,6 +475,7 @@ html.theme-fade, html.theme-fade * { transition: background-color .5s ease, colo
 }
 @media (max-width: 1180px) { .logo small { display: none; } }
 @media (max-width: 960px) {
+  .sticker { left: -8px; bottom: -12px; }
   .hero__grid, .about, .contacts { grid-template-columns: 1fr; }
   .hero__art { order: -1; }
   .hero__art img { max-width: 260px; }
@@ -503,7 +504,7 @@ html.theme-fade, html.theme-fade * { transition: background-color .5s ease, colo
   .header__row, .header__actions { gap: 8px; }
   .price th, .price td { padding: 12px; }
   .cookie { flex-direction: column; align-items: stretch; }
-  .sticker { width: 6.5rem; height: 6.5rem; right: -2%; bottom: -6%; font-size: .62rem; }
+  .sticker { width: 5rem; height: 5rem; left: -6px; bottom: -8px; font-size: .55rem; }
 }
 @media (max-width: 479px) {
   .header .phone { display: none; }
