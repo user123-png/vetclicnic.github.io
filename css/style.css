@@ -3,20 +3,20 @@
 
 /* ---------- 1. Палитра и базовые величины ---------- */
 :root {
-  --accent:       #a8431f;   /* терракота — основной акцент */
-  --accent-deep:  #7d2f12;
-  --accent-tint:  #ffd8c0;
-  --peach:        #ffab85;   /* персик — кнопки и плашки */
-  --peach-deep:   #f58f62;
-  --scarlet:      #e1142a;   /* алый фонендоскопа */
+  --accent:      #a8431f;   /* терракота — основной акцент */
+  --accent-deep: #7d2f12;
+  --accent-tint: #ffd8c0;
+  --peach:       #ffab85;   /* персик — кнопки и плашки */
+  --peach-deep:  #f58f62;
+  --scarlet:     #e1142a;   /* алый фонендоскопа */
 
-  --ink:          #2a1814;   /* тёмно-коричневый вместо чёрного */
-  --text:         #2a1814;
-  --muted:        #70564e;
-  --bg:           #ffe8d8;
-  --surface:      #fff4ea;
-  --line:         #e8c4ac;
-  --edge-c:       #2a1814;
+  --ink:     #2a1814;       /* тёмно-коричневый вместо чёрного */
+  --text:    #2a1814;
+  --muted:   #70564e;
+  --bg:      #ffe8d8;
+  --surface: #fff4ea;
+  --line:    #e8c4ac;
+  --edge-c:  #2a1814;
 
   --ok-bg:   #c9f0cf;  --ok-fg:   #10301a;   /* всё хорошо */
   --warn-bg: #ffab85;  --warn-fg: #2a1814;   /* скоро срок */
@@ -55,12 +55,14 @@ html[data-theme="dark"] {
 
 /* ---------- 2. База ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; scrollbar-gutter: stable; }
+/* Пока открыто окно, страница под ним не прокручивается */
+html:has(dialog[open]) { overflow: hidden; }
 body {
   margin: 0; font-family: var(--font); font-size: 1.0625rem; line-height: 1.6;
   color: var(--text); background: var(--bg); position: relative;
 }
-/* Тёплое зерно поверх фона — рисунок, а не плоская заливка. Данные внутри файла. */
+/* Тёплое зерно поверх фона. Данные внутри файла, интернета не требуют. */
 body::before {
   content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .5;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
@@ -104,7 +106,7 @@ summary { cursor: pointer; font-weight: 600; }
 .btn--ghost:hover { background: var(--peach); color: var(--ink); }
 .btn--lg { padding: 14px 28px; font-size: 1.05rem; }
 
-/* Подчёркивание через рамку, а не text-decoration: линия не рвётся под выносными буквами */
+/* Подчёркивание через рамку: линия не рвётся под выносными буквами */
 .link {
   display: inline-block; padding: 0 0 2px; border: 0;
   border-bottom: 2px solid var(--accent);
@@ -186,20 +188,36 @@ html[data-theme="dark"] .hero {
 .eyebrow { margin-bottom: .6em; color: var(--accent); font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .lead { max-width: 34em; font-size: 1.15rem; color: var(--muted); }
 .hero__buttons { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0; }
-.hero__art { position: relative; }
+
+/* Колонка шире картинки: ячейка сетки делается по размеру рисунка,
+   поэтому наклейка привязана к нему, а не к пустым полям колонки */
+.hero__art { position: relative; display: grid; justify-content: center; align-content: center; }
+.hero__art > * { grid-area: 1 / 1; }
 .hero__art img { width: 100%; max-width: 420px; height: auto; margin-inline: auto; transition: transform .3s; }
 .hero__art img:hover { transform: rotate(-3deg) scale(1.04); }
 html[data-theme="dark"] .hero__art img { filter: brightness(.9); }
-/* Наклейка висит на левом нижнем углу иллюстрации, на фоне:
-   внутри картинки свободного угла нет, а так она не задевает животных */
+
+/* Наклейка-печать на правом нижнем углу рисунка. Размер задан переменной --s,
+   шрифты считаются от неё — текст не вылезает за края ни на одном экране */
 .sticker {
-  position: absolute; left: -20px; bottom: -20px; display: grid; place-items: center;
-  width: 6rem; height: 6rem; padding: .4rem; text-align: center;
-  background: var(--peach); color: var(--ink); border: var(--edge); border-radius: 50%;
-  box-shadow: var(--hard); font-size: .62rem; font-weight: 800; line-height: 1.2;
-  letter-spacing: .02em; text-transform: uppercase; transform: rotate(-12deg);
+  --s: 6rem;
+  position: relative; justify-self: end; align-self: end; translate: 12px 12px;
+  display: grid; place-content: center; gap: 2px; overflow: hidden;
+  width: var(--s); height: var(--s); padding: calc(var(--s) / 13);
+  text-align: center; font-size: calc(var(--s) / 12);
+  background: radial-gradient(circle at 32% 26%, var(--peach) 0%, var(--peach-deep) 100%);
+  color: var(--ink); border: var(--edge); border-radius: 50%;
+  box-shadow: var(--hard); transform: rotate(-12deg);
   animation: wobble 4s ease-in-out infinite;
 }
+.sticker::before {
+  content: ""; position: absolute; inset: calc(var(--s) / 16);
+  border: 1px dashed currentColor; border-radius: 50%; opacity: .45; pointer-events: none;
+}
+.sticker__top, .sticker__bottom { font-weight: 800; line-height: 1; text-transform: uppercase; }
+.sticker__top { font-size: .9em; letter-spacing: .16em; }
+.sticker__big { font-size: 3.6em; font-weight: 800; line-height: .9; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.sticker__bottom { font-size: .82em; letter-spacing: .06em; opacity: .85; }
 @keyframes wobble { 50% { transform: rotate(-4deg) scale(1.05); } }
 
 .messengers { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
@@ -234,7 +252,7 @@ html[data-theme="dark"] .hero__art img { filter: brightness(.9); }
 .section--accent h2, .section--accent .section__lead, .section--accent .note { color: var(--ink); }
 .section--dark { background: var(--ink); color: #fff; }
 .section--dark h2 { color: var(--peach); }
-.section--dark .section__lead { color: #d4bfae; }
+.section--dark .section__lead, .section--dark .note { color: #d4bfae; }
 /* Тёмная тема: акцентная секция приглушена, чтобы не слепила */
 html[data-theme="dark"] .section--accent { background: #3a2619; }
 html[data-theme="dark"] .section--accent h2,
@@ -277,7 +295,7 @@ html[data-theme="dark"] .section--dark { border-color: var(--edge-c); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { padding: 8px 16px; font: inherit; font-weight: 600; background: var(--surface); color: var(--text); border: var(--edge); border-radius: 8px; cursor: pointer; transition: background .12s, transform .12s; }
 .chip:hover { background: var(--peach); color: var(--ink); transform: translateY(-1px); }
-/* У выбранного фильтра текст не должен пропадать при наведении или касании */
+/* У выбранного фильтра текст не пропадает при наведении и касании */
 .chip.is-active, .chip.is-active:hover { background: var(--ink); color: var(--peach); border-color: var(--edge-c); transform: none; }
 .table-wrap { overflow-x: auto; background: var(--surface); border: var(--edge); border-radius: var(--radius); box-shadow: var(--hard); }
 .price { width: 100%; border-collapse: collapse; }
@@ -293,7 +311,6 @@ html[data-theme="dark"] .section--dark { border-color: var(--edge-c); }
 .section--dark .doctor { color: var(--text); box-shadow: 4px 4px 0 var(--peach); }
 .section--dark .doctor:hover { box-shadow: 8px 8px 0 var(--peach); }
 .section--dark .avatar { background: var(--peach); color: var(--ink); }
-.section--dark .note { color: #d4bfae; }
 .doctor__days { flex: 0; margin-top: -4px; font-size: .9rem; }
 .doctor__photo { width: 96px; height: 96px; margin-bottom: 8px; object-fit: cover; background: var(--accent-tint); border: var(--edge); border-radius: 50%; }
 
@@ -316,7 +333,6 @@ html[data-theme="dark"] .checks li::before { color: var(--ink); }
 .review { position: relative; padding: 18px 22px; background: var(--surface); border: var(--edge); border-radius: var(--radius); box-shadow: var(--hard); }
 .review strong { display: block; margin-bottom: 4px; padding-right: 64px; } /* длинное имя не наезжает на кнопку */
 .review p { margin: 0; color: var(--muted); }
-/* Кнопка удаления отзыва: в правом верхнем углу карточки, краснеет при наведении */
 .review__delete {
   position: absolute; top: 12px; right: 14px;
   padding: 0; border: 0; background: none;
@@ -332,6 +348,7 @@ html[data-theme="dark"] .checks li::before { color: var(--ink); }
 .form--inline { max-width: 640px; }
 .reviews-grid .form--inline { max-width: none; }
 .form h3 { margin: 0; }
+.form > .note { margin: 0; }
 .field { display: grid; gap: 6px; }
 label { font-size: .95rem; font-weight: 600; }
 input[type="text"], input[type="tel"], input[type="date"], select, textarea {
@@ -404,7 +421,9 @@ html[data-theme="dark"] .footer { border-color: var(--edge-c); }
 .callbar { display: none; }
 
 /* ---------- 16. Всплывающие окна ---------- */
+/* Явное центрирование во вьюпорте: окно не уезжает при прокрутке страницы */
 .modal {
+  position: fixed; inset: 0; margin: auto;
   width: min(520px, 100% - 24px); max-height: 92vh; overflow: auto; padding: 0;
   background: var(--surface); color: var(--text);
   border: var(--edge); border-radius: var(--radius); box-shadow: var(--hard-lg);
@@ -414,9 +433,10 @@ html[data-theme="dark"] .footer { border-color: var(--edge-c); }
 .modal--small { width: min(340px, 100% - 24px); }
 .modal__close { position: absolute; top: 10px; right: 12px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--accent-tint); color: var(--text); font-size: 1.5rem; line-height: 1; cursor: pointer; }
 .contact { position: relative; padding: 20px 22px 24px; text-align: center; }
-.contact h2 { margin: 0 0 22px; font-size: 1rem; font-weight: 600; text-align: left; color: var(--muted); }
-.contact__value { margin: 0 0 20px; font-size: 1.5rem; font-weight: 700; color: var(--text); word-break: break-word; }
+.contact h2 { margin: 0 0 22px; font-size: 1rem; font-weight: 600; text-align: center; color: var(--muted); }
 .contact p { text-align: left; }
+/* Специфичность выше, чем у .contact p — значение остаётся по центру */
+.contact .contact__value { margin: 0 0 20px; font-size: 1.5rem; font-weight: 700; color: var(--text); text-align: center; word-break: break-word; }
 
 .cookie {
   position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 60;
@@ -442,8 +462,8 @@ html.theme-fade, html.theme-fade * { transition: background-color .5s ease, colo
   html { font-size: 137.5%; }
   .container { width: min(1640px, 100% - 96px); }
 }
-/* Телефон виден там, где хватает места: квадратные мониторы 1280×1024 и 1024×768 попадают
-   в диапазон. Ниже 480 px номер остаётся в «Контактах» и в нижней полоске «Позвонить». */
+/* Телефон виден там, где хватает места: 1280×1024 и 1024×768 попадают в диапазон.
+   Ниже 480 px номер остаётся в «Контактах» и в нижней полоске «Позвонить». */
 @media (min-width: 1241px) {
   .header__row { gap: 8px; }
   .nav { gap: 10px; min-width: 0; }
@@ -453,11 +473,11 @@ html.theme-fade, html.theme-fade * { transition: background-color .5s ease, colo
   .phone { font-size: .95rem; }
 }
 @media (max-width: 1240px) {
-  .phone small { display: none; }   /* «круглосуточно» убираем, сам номер остаётся */
+  .phone small { display: none; }
   .phone { font-size: .95rem; }
   .burger { display: flex; }
   .pet-link { display: none; }
-  .header__actions { margin-left: auto; }   /* меню выпало из потока — прижимаем кнопки вправо сами */
+  .header__actions { margin-left: auto; } /* меню выпало из потока — прижимаем кнопки сами */
   .nav {
     position: absolute; top: 100%; left: 0; right: 0; display: none;
     flex-direction: column; gap: 0; margin: 0; padding: 8px 16px 16px;
@@ -473,13 +493,15 @@ html.theme-fade, html.theme-fade * { transition: background-color .5s ease, colo
   }
   .nav a.nav__pet:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--edge-c); }
 }
-@media (max-width: 1180px) { .logo small { display: none; } }
+@media (max-width: 1180px) {
+  .logo small { display: none; }
+}
 @media (max-width: 960px) {
-  .sticker { left: -8px; bottom: -12px; }
   .hero__grid, .about, .contacts { grid-template-columns: 1fr; }
   .hero__art { order: -1; }
   .hero__art img { max-width: 260px; }
   .trust__grid { grid-template-columns: repeat(2, 1fr); }
+  .sticker { --s: 5rem; translate: 8px 8px; }
 }
 @media (max-width: 860px) {
   .pet, .reviews-grid { grid-template-columns: 1fr; gap: 24px; }
@@ -504,7 +526,7 @@ html.theme-fade, html.theme-fade * { transition: background-color .5s ease, colo
   .header__row, .header__actions { gap: 8px; }
   .price th, .price td { padding: 12px; }
   .cookie { flex-direction: column; align-items: stretch; }
-  .sticker { width: 5rem; height: 5rem; left: -6px; bottom: -8px; font-size: .55rem; }
+  .sticker { --s: 4.4rem; translate: 6px 6px; }
 }
 @media (max-width: 479px) {
   .header .phone { display: none; }
